@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcousticSense</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100">
+  <div class="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+
+    <aside class="border-r border-slate-800/80 bg-slate-950 px-6 py-8 slide-in-left">
+        <div class="mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.3em] text-slate-500">AcousticSense</p>
+          <h2 class="mt-2 text-2xl font-semibold text-white">Sleep Monitor</h2>
+        </div>
+      </div>
+
+      <nav class="space-y-3 text-sm">
+        <button id="menuDashboard" class="menu-tab w-full rounded-full border border-slate-700/60 bg-sky-500/15 px-5 py-3 text-left text-white transition duration-300 hover:bg-sky-500/20">Dashboard</button>
+        <button id="menuProfile" class="menu-tab w-full rounded-full border border-slate-700/60 bg-slate-900/30 px-5 py-3 text-left text-slate-300 transition duration-300 hover:bg-slate-900/70 hover:text-white">Profile</button>
+        <button id="menuSummary" class="menu-tab w-full rounded-full border border-slate-700/60 bg-slate-900/30 px-5 py-3 text-left text-slate-300 transition duration-300 hover:bg-slate-900/70 hover:text-white">Summary</button>
+      </nav>
+
+      <div class="mt-10 rounded-[2rem] border border-slate-800/80 bg-slate-900/70 p-5">
+        <p class="text-xs uppercase tracking-[0.3em] text-slate-500">Tips Tidur</p>
+        <p class="mt-4 text-sm leading-6 text-slate-300">Pertahankan posisi kepala yang nyaman, hindari makanan berat sebelum tidur, dan ciptakan suasana tenang — kebiasaan sederhana untuk kualitas tidur yang lebih baik.</p>
+      </div>
+    </aside>
+
+    <main class="px-6 py-8 slide-in-up">
+      <div class="mb-8">
+        <div>
+          <p class="text-sm uppercase tracking-[0.28em] text-slate-500">Welcome</p>
+          <h2 class="mt-2 text-3xl font-semibold text-white">Sleep Quality Overview</h2>
+        </div>
+      </div>
+
+      <section id="dashboardSection" class="space-y-6">
+        <div class="rounded-[2rem] bg-slate-900/90 p-8 shadow-[0_30px_80px_rgba(15,23,42,0.25)] ring-1 ring-slate-800">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-3xl">
+              <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Sleep Snore Monitoring</p>
+              <h1 class="mt-4 text-3xl font-semibold text-white">Healthy Sleep Quality Dashboard</h1>
+              <p class="mt-3 max-w-2xl text-slate-400">Monitor sleep sounds in real time and get clear snore insights.</p>
+            </div>
+            <div class="rounded-[2rem] bg-slate-950/80 p-5 text-slate-100 ring-1 ring-slate-800">
+              <div class="flex items-center gap-3">
+                <div class="rounded-3xl bg-emerald-400/10 px-4 py-3 text-3xl font-semibold text-emerald-300">85</div>
+                <div>
+                  <p class="text-sm text-slate-400">Skor Kualitas Tidur</p>
+                  <p class="mt-1 text-lg font-semibold text-white">Sangat Baik</p>
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-500">Waktu Tidur: 7j 15m (13-14 Juni 2026)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-4">
+          <article class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Total Tidur</p>
+            <p class="mt-4 text-3xl font-semibold text-white">7j 15m</p>
+            <p class="mt-2 text-sm text-slate-400">Durasi sampai tidur.</p>
+          </article>
+          <article class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Dengkuran (jumlah)</p>
+            <p id="snore" class="mt-4 text-3xl font-semibold text-rose-400">0</p>
+            <p class="mt-2 text-sm text-slate-400">Jumlah kejadian dengkuran terdeteksi.</p>
+          </article>
+          <article class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Dengkuran Tertinggi</p>
+            <p id="snoreMax" class="mt-4 text-3xl font-semibold text-sky-400">- dB</p>
+            <p class="mt-2 text-sm text-slate-400">Level suara tertinggi saat dengkuran.</p>
+          </article>
+          <article class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+            <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Rata-rata Dengkuran</p>
+            <p id="snoreAvg" class="mt-4 text-3xl font-semibold text-amber-300">- dB</p>
+            <p class="mt-2 text-sm text-slate-400">Rata-rata level dengkuran (dB).</p>
+          </article>
+        </div>
+
+        <section class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm uppercase tracking-[0.28em] text-slate-500">Current Status</p>
+              <p id="status" class="mt-3 text-3xl font-semibold text-white">Normal</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid gap-6 xl:grid-cols-[2fr_1fr]">
+          <section class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-white">Analisis Dengkuran & Fase Tidur</h2>
+                <p class="mt-2 text-sm text-slate-400">Lihat pola suara dan aktivitas tidur dalam grafik.</p>
+              </div>
+              <button id="toggleChartBtn" class="inline-flex items-center justify-center rounded-3xl bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400">
+                Sembunyikan Grafik
+              </button>
+            </div>
+            <div id="chartWrapper" class="mt-6 max-h-[420px] rounded-[1.5rem] bg-slate-950/80 p-4 shadow-inner chart-transition">
+              <canvas id="soundChart"></canvas>
+            </div>
+          </section>
+
+          <section class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+            <h2 class="text-2xl font-semibold text-white">Ringkasan Siklus Tidur</h2>
+            <div class="mt-5 space-y-4 text-sm text-slate-400">
+              <div class="rounded-3xl bg-slate-950/80 p-4 ring-1 ring-slate-800">
+                <p class="font-semibold text-white">Deep Sleep</p>
+                <p class="mt-2">2j 10m</p>
+              </div>
+              <div class="rounded-3xl bg-slate-950/80 p-4 ring-1 ring-slate-800">
+                <p class="font-semibold text-white">Light Sleep</p>
+                <p class="mt-2">4j 5m</p>
+              </div>
+              <div class="rounded-3xl bg-slate-950/80 p-4 ring-1 ring-slate-800">
+                <p class="font-semibold text-white">REM</p>
+                <p class="mt-2">1j</p>
+              </div>
+              <div class="rounded-3xl bg-slate-950/80 p-4 ring-1 ring-slate-800">
+                <p class="font-semibold text-white">Awake</p>
+                <p class="mt-2">5m</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold text-white">Riwayat Aktivitas</h2>
+              <p class="mt-2 text-sm text-slate-400">Catatan terbaru muncul di atas.</p>
+            </div>
+            <button id="resetLogsBtn" class="inline-flex items-center justify-center rounded-3xl bg-slate-700/80 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-700">Reset Log</button>
+          </div>
+          <ul id="logs" class="mt-5 max-h-96 overflow-y-auto space-y-3"></ul>
+        </section>
+      </section>
+
+      <section id="profileSection" class="hidden space-y-6">
+        <div class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold text-white">User Profile</h2>
+              <p class="mt-2 text-sm text-slate-400">Update your basic profile details here.</p>
+            </div>
+          </div>
+
+          <form id="profileForm" class="mt-6 grid gap-4 md:grid-cols-2">
+            <label class="rounded-[1.5rem] bg-slate-950/80 p-5 text-slate-300">
+              <span class="text-sm uppercase tracking-[0.28em] text-slate-500">Name</span>
+              <input id="profileName" type="text" placeholder="Enter your name" class="mt-3 w-full rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none" value="Siti Aisyah" />
+            </label>
+            <label class="rounded-[1.5rem] bg-slate-950/80 p-5 text-slate-300">
+              <span class="text-sm uppercase tracking-[0.28em] text-slate-500">Location</span>
+              <input id="profileLocation" type="text" placeholder="Enter your city" class="mt-3 w-full rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-sm text-white focus:border-sky-400 focus:outline-none" value="Jakarta, Indonesia" />
+            </label>
+          </form>
+        </div>
+      </section>
+
+      <section id="summarySection" class="hidden space-y-6">
+        <div class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+          <h3 class="text-xl font-semibold text-white">Profile Summary</h3>
+          <div class="mt-5 grid gap-4 md:grid-cols-2">
+            <div class="rounded-[1.5rem] bg-slate-950/80 p-5 text-slate-300">
+              <p class="text-sm uppercase tracking-[0.28em] text-slate-500">Name</p>
+              <p id="displayName" class="mt-3 text-lg font-semibold text-white">Siti Aisyah</p>
+            </div>
+            <div class="rounded-[1.5rem] bg-slate-950/80 p-5 text-slate-300">
+              <p class="text-sm uppercase tracking-[0.28em] text-slate-500">Average Sleep</p>
+              <p id="displaySleep" class="mt-3 text-lg font-semibold text-white">7h 18m</p>
+            </div>
+            <div class="rounded-[1.5rem] bg-slate-950/80 p-5 text-slate-300">
+              <p class="text-sm uppercase tracking-[0.28em] text-slate-500">Location</p>
+              <p id="displayLocation" class="mt-3 text-lg font-semibold text-white">Jakarta, Indonesia</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[2rem] bg-slate-900/90 p-6 ring-1 ring-slate-800">
+          <h3 class="text-xl font-semibold text-white">Sleep Results</h3>
+          <div class="mt-5 space-y-4 text-sm text-slate-400">
+            <div class="rounded-3xl bg-slate-950/80 p-4 ring-1 ring-slate-800">
+              <p class="font-semibold text-white">Latest Sleep Score</p>
+              <p class="mt-2">Score 85/100 with 42 minutes of snoring.</p>
+            </div>
+            <div class="rounded-3xl bg-slate-950/80 p-4 ring-1 ring-slate-800">
+              <p class="font-semibold text-white">Recommendation</p>
+              <p class="mt-2">Try to sleep earlier and avoid heavy snacks before bedtime.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
